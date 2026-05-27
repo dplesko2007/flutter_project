@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'screens/mood_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('ru');
   runApp(const MoodDiaryApp());
 }
 
@@ -15,8 +18,8 @@ class MoodDiaryApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFF7C5CBF),
-        brightness: Brightness.light,
+          seedColor: const Color(0xFF7C5CBF),
+          brightness: Brightness.light,
         ),
         fontFamily: 'Georgia',
         useMaterial3: true,
@@ -32,7 +35,7 @@ class MoodDiaryApp extends StatelessWidget {
           ),
         ),
       ),
-      home: const MoodScreen(),
+    home: const MoodScreen(),
     );
   }
 }
